@@ -1,5 +1,5 @@
 ## Description
-Console application for generating website/app passwords based on a saved password (with only the hash saved, for security).
+Console application for generating website/app passwords based on a saved password (with only the hash saved, for security). <br>
 Run with ```python password_generator.py```.
 
 ## Requirements
