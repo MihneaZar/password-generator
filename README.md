@@ -1,5 +1,6 @@
 ## Description
 Console application for generating website/app passwords based on a saved password (with only the hash saved, for security).
+Run with ```python password_generator.py```.
 
 ## Requirements
 - The [PWInput](https://pypi.org/project/pwinput/) library for inputting hidden password;
