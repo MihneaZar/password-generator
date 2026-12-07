@@ -9,8 +9,8 @@ import json
 import os
 
 try:
-    from cryptography.fernet import Fernet
-except:
+    from cryptography.fernet import Fernet, InvalidToken
+except ModuleNotFoundError:
     pass
 
 # avoiding forcing install of ConsoleListInterface solely for the autocomplete
@@ -18,7 +18,7 @@ AUTOCOMPLETE = False
 try:
     from ConsoleListInterface import autocomplete
     AUTOCOMPLETE = True
-except:
+except ModuleNotFoundError:
     pass
 
 
@@ -145,13 +145,15 @@ def generate_password(password, seed):
     return "".join([ACCEPTED_CHARACTERS[value % len(ACCEPTED_CHARACTERS)] for value in hashed_values])
 
 
+# important note: password_loop will not call this if there are no otps 
+# so if the cryptography module is not installed, no otps exist, and this won't be called
 def generate_otp(password, secret):
     try:
         # fixing key to 32 characters since that's what fernet requires
         key = base64.b64encode(f"{password[:32]:<32}".encode("utf-8"))
         otp_secret = Fernet(key=key).decrypt(secret)
         return pyotp.TOTP(otp_secret).now()
-    except:
+    except InvalidToken:
         print(f'{colored("Warning", "red")}: OTP generation failed, this secret is invalid.\n')
         return None
 
